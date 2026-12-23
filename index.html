@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Um cartão especial para Mãe Laureci</title>
+
+  <meta property="og:title" content="Um cartão especial para Mãe Laureci">
+  <meta property="og:description" content="Toque para abrir a mensagem de Eliezer &amp; Gracinha.">
+  <meta property="og:type" content="website">
+  <!-- Após publicar na Vercel/GitHub Pages: trocar og:image e adicionar og:url com URL absoluta https://... -->
+  <meta property="og:image" content="capa.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Um cartão especial para Mãe Laureci">
+  <meta name="twitter:description" content="Toque para abrir a mensagem de Eliezer &amp; Gracinha.">
+  <meta name="twitter:image" content="capa.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    body {
+      font-family: Lora, Georgia, serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid #B89342;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  /* —— Views (fade) —— */
+    .view {
+      position: fixed;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .view.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+  /* —— TELA 1 — Capa —— */
+    #view-cover {
+      background: #1a1814;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .cover-frame {
+        width: min(100%, 460px);
+        height: min(100dvh, 900px);
+        max-height: 100dvh;
+        border-radius: 4px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    .cover-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .cover-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 20px max(20px, env(safe-area-inset-bottom)) 20px;
+      background: linear-gradient(
+        to top,
+        rgba(12, 10, 8, 0.72) 0%,
+        rgba(12, 10, 8, 0.35) 45%,
+        transparent 100%
+      );
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-open {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      width: min(100%, 340px);
+      min-height: 52px;
+      padding: 14px 28px;
+      font-family: Lora, Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #2a2218;
+      background: linear-gradient(165deg, #e8d4a8 0%, #c9a962 45%, #b89342 100%);
+      border-radius: 8px;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-open:active {
+      transform: scale(0.98);
+    }
+
+  /* —— TELA 2 — Carta —— */
+    #view-letter {
+      background: #F4EFE6;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .letter-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(31, 30, 28, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+      appearance: none;
+      border: 1px solid rgba(184, 147, 66, 0.45);
+      background: #FFFFFF;
+      color: #1F1E1C;
+      font-family: Lora, Georgia, serif;
+      font-size: 16px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toolbar-btn--back {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      max-width: max-content;
+    }
+
+  .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .font-controls .toolbar-btn {
+      font-weight: 600;
+      font-size: 17px;
+      padding: 10px 16px;
+    }
+
+    .letter-wrap {
+      padding: 20px 16px 32px;
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .letter-card {
+      position: relative;
+      background: #FFFFFF;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 24px 36px;
+      border: 2px solid #B89342;
+      outline: 1px solid #B89342;
+      outline-offset: 4px;
+      box-shadow: 0 2px 24px rgba(31, 30, 28, 0.06);
+    }
+
+    @media (min-width: 480px) {
+      .letter-card {
+        padding: 36px 40px 44px;
+      }
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: #B89342;
+      pointer-events: none;
+    }
+
+    .corner-ornament--tl { top: 10px; left: 10px; }
+    .corner-ornament--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-ornament--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-ornament--br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    .letter-body {
+      color: #1F1E1C;
+      font-size: 21px;
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .letter-body p {
+      margin: 0 0 1.15em 0;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-highlight {
+      color: #7A5A17;
+      font-weight: 600;
+    }
+
+    .audio-row {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .audio-row[hidden] {
+      display: none !important;
+    }
+
+    .btn-audio {
+      appearance: none;
+      border: 1px solid rgba(184, 147, 66, 0.5);
+      background: #F4EFE6;
+      color: #5c4818;
+      font-family: Lora, Georgia, serif;
+      font-size: 15px;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1 — Capa -->
+  <section id="view-cover" class="view is-active" aria-hidden="false">
+    <div class="cover-frame">
+      <img
+        class="cover-image"
+        src="capa.jpeg"
+        alt="Pintura de Jesus com moldura natalina"
+        width="1080"
+        height="1920"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <footer class="cover-footer">
+        <button
+          type="button"
+          class="btn-open"
+          id="btn-open-letter"
+          aria-label="Abrir a mensagem do cartão"
+        >
+          Abrir a Mensagem
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- TELA 2 — Carta -->
+  <section id="view-letter" class="view" aria-hidden="true">
+    <header class="letter-toolbar">
+      <button
+        type="button"
+        class="toolbar-btn toolbar-btn--back"
+        id="btn-back-cover"
+        aria-label="Voltar à capa do cartão"
+      >
+        Voltar à capa
+      </button>
+      <div class="font-controls" role="group" aria-label="Tamanho da letra">
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-font-smaller"
+          aria-label="Diminuir o tamanho da letra"
+        >A-</button>
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-font-larger"
+          aria-label="Aumentar o tamanho da letra"
+        >A+</button>
+      </div>
+    </header>
+
+    <div class="letter-wrap">
+      <article class="letter-card">
+        <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 18 18" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 17V6a5 5 0 0 1 5-5h12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 18 18" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 17V6a5 5 0 0 1 5-5h12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 18 18" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 17V6a5 5 0 0 1 5-5h12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-ornament--br" viewBox="0 0 18 18" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 17V6a5 5 0 0 1 5-5h12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor"/>
+        </svg>
+
+        <div class="letter-body" id="letter-body">
+          <p><span class="letter-highlight">Querida Mãe Laureci,</span></p>
+
+          <p>Embora nossa convivência ainda seja recente, a seriedade e o afeto que encontrei em sua casa marcaram muito a minha caminhada. Admiro profundamente a sua lição de vida nessa seara do bem e confesso, com todo respeito, que o seu jeito sereno e acolhedor traz um calor humano que chega a me lembrar o carinho da minha própria mãe.</p>
+
+          <p>Graças a Deus e aos cuidados recebidos aí, minha saúde se estabilizou — e, entre as demandas do dia a dia e a consciência de deixar lugar para quem precisa mais de tratamento neste momento, acabei me ausentando nos últimos meses. Mas o laço de gratidão segue bem vivo: quero muito tirar um tempo para visitá-los eventualmente, levar um abraço pessoalmente e, quem sabe, contribuir de alguma maneira com esse trabalho tão necessário.</p>
+
+          <p>Aproveito o Natal, tempo de celebrarmos o nascimento de Jesus e a simplicidade do seu Evangelho, para renovar meu agradecimento à senhora, ao Pai Eduardo, a cada trabalhador encarnado e aos médicos e amigos espirituais que atuam no amparo e na cura. Caminhando no Espiritismo, emociona-me perceber como nossas estradas seguem paralelas, irmanadas pelo amor ao próximo e pela prática da caridade.</p>
+
+          <p>Enviamos nossas melhores vibrações de saúde, paz, serenidade e luz para o próximo ano, junto a uma prece sincera para que o discernimento e os bons sentimentos alcancem o nosso país e iluminem a consciência de quem tem a responsabilidade de conduzi-lo.</p>
+
+          <p>Com carinho, respeito e um abraço fraterno,<br><span class="letter-highlight">Eliezer &amp; Gracinha</span></p>
+        </div>
+
+        <div class="audio-row" id="audio-row" hidden>
+          <button
+            type="button"
+            class="btn-audio"
+            id="btn-audio"
+            aria-label="Ouvir áudio do cartão"
+          >Ouvir áudio</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <audio id="bg-audio" preload="metadata" src="musica.mp3"></audio>
+
+  <script>
+    (function () {
+      var FONT_KEY = 'carta-font-px';
+      var FONT_MIN = 18;
+      var FONT_MAX = 30;
+      var FONT_DEFAULT = 21;
+
+      var viewCover = document.getElementById('view-cover');
+      var viewLetter = document.getElementById('view-letter');
+      var letterBody = document.getElementById('letter-body');
+      var btnOpen = document.getElementById('btn-open-letter');
+      var btnBack = document.getElementById('btn-back-cover');
+      var btnSmaller = document.getElementById('btn-font-smaller');
+      var btnLarger = document.getElementById('btn-font-larger');
+      var audioEl = document.getElementById('bg-audio');
+      var audioRow = document.getElementById('audio-row');
+      var btnAudio = document.getElementById('btn-audio');
+
+      function setActiveView(coverActive) {
+        if (coverActive) {
+          viewCover.classList.add('is-active');
+          viewCover.setAttribute('aria-hidden', 'false');
+          viewLetter.classList.remove('is-active');
+          viewLetter.setAttribute('aria-hidden', 'true');
+        } else {
+          viewLetter.classList.add('is-active');
+          viewLetter.setAttribute('aria-hidden', 'false');
+          viewCover.classList.remove('is-active');
+          viewCover.setAttribute('aria-hidden', 'true');
+          viewLetter.scrollTop = 0;
+          window.scrollTo(0, 0);
+        }
+      }
+
+      btnOpen.addEventListener('click', function () {
+        setActiveView(false);
+      });
+
+      btnBack.addEventListener('click', function () {
+        setActiveView(true);
+      });
+
+      function parseFontSize() {
+        var stored = localStorage.getItem(FONT_KEY);
+        var n = stored ? parseInt(stored, 10) : FONT_DEFAULT;
+        if (isNaN(n)) n = FONT_DEFAULT;
+        return Math.min(FONT_MAX, Math.max(FONT_MIN, n));
+      }
+
+      function applyFontSize(px) {
+        letterBody.style.fontSize = px + 'px';
+        localStorage.setItem(FONT_KEY, String(px));
+      }
+
+      applyFontSize(parseFontSize());
+
+      btnSmaller.addEventListener('click', function () {
+        applyFontSize(Math.max(FONT_MIN, parseFontSize() - 1));
+      });
+
+      btnLarger.addEventListener('click', function () {
+        applyFontSize(Math.min(FONT_MAX, parseFontSize() + 1));
+      });
+
+      function showAudioControl() {
+        audioRow.hidden = false;
+      }
+
+      function hideAudioControl() {
+        audioRow.hidden = true;
+      }
+
+      audioEl.addEventListener('loadedmetadata', showAudioControl);
+      audioEl.addEventListener('canplay', showAudioControl);
+      audioEl.addEventListener('error', hideAudioControl);
+
+      if (audioEl.readyState >= 1) {
+        showAudioControl();
+      }
+
+      btnAudio.addEventListener('click', function () {
+        if (audioEl.paused) {
+          audioEl.play().then(function () {
+            btnAudio.textContent = 'Pausar áudio';
+            btnAudio.setAttribute('aria-label', 'Pausar áudio do cartão');
+          }).catch(function () {
+            hideAudioControl();
+          });
+        } else {
+          audioEl.pause();
+          btnAudio.textContent = 'Ouvir áudio';
+          btnAudio.setAttribute('aria-label', 'Ouvir áudio do cartão');
+        }
+      });
+
+      audioEl.addEventListener('ended', function () {
+        btnAudio.textContent = 'Ouvir áudio';
+        btnAudio.setAttribute('aria-label', 'Ouvir áudio do cartão');
+      });
+    })();
+  </script>
+</body>
+</html>
